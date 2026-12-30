@@ -59,3 +59,208 @@ body {
 .rise-in-delay-3 {
   animation-delay: 0.24s;
 }
+
+body:has(.tile-stage) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.tile-stage {
+  position: relative;
+  display: grid;
+  height: 100dvh;
+  overflow: hidden;
+  background: #090a0c;
+}
+
+.tile-grid {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 5px;
+  align-content: center;
+  justify-content: center;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+}
+
+.tile-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: #17191d;
+  transform: translateZ(0) scale(1);
+  transform-origin: center;
+  will-change: transform;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease;
+}
+
+.tile:hover .tile-body {
+  background: #22262d;
+  transform: translateZ(0) scale(1.08);
+}
+
+.tile:hover {
+  z-index: 3;
+}
+
+.tile-app {
+  z-index: 1;
+  cursor: pointer;
+  overflow: visible;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tile-app:hover,
+.tile-app:focus,
+.tile-app:focus-visible {
+  z-index: 4;
+}
+
+.tile-icon-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  transform: translateZ(0) scale(1);
+  transform-origin: center;
+  will-change: transform;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile-app:hover .tile-icon-img,
+.tile-app:focus-visible .tile-icon-img {
+  transform: translateZ(0) scale(1.08);
+}
+
+.tile-app:focus-visible,
+.tile-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tile-link {
+  z-index: 1;
+  overflow: visible;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tile-link-body {
+  display: grid;
+  place-items: center;
+  padding: 0.45rem;
+  color: #d8d4ce;
+  font-size: clamp(0.68rem, calc(var(--tile, 76px) * 0.17), 0.84rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tile-link:hover .tile-link-body,
+.tile-link:focus-visible .tile-link-body {
+  color: var(--foreground);
+}
+
+.tile-portrait {
+  z-index: 1;
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 3;
+  aspect-ratio: auto;
+  height: 100%;
+  overflow: hidden;
+  background: #111317;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tile-portrait:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tile-portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  background: linear-gradient(transparent, rgba(8, 9, 11, 0.82));
+  pointer-events: none;
+}
+
+.tile-portrait-img {
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.tile-brand {
+  pointer-events: none;
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.75rem;
+  left: 0.85rem;
+  z-index: 2;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.tile-brand h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tile-brand p {
+  margin-top: 0.25rem;
+  color: #d5d1cb;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.tile-brand-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.45rem;
+  color: #d5d1cb;
+  font-size: 0.72rem;
+}
+
+.tile-brand-linkedin {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .tile-body,
+  .tile-app:hover .tile-icon-img,
+  .tile-app:focus-visible .tile-icon-img {
+    transform: none;
+  }
+
+  .tile-body,
+  .tile-icon-img {
+    transition: none;
+  }
+}
