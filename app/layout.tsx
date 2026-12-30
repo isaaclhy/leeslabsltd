@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Instrument_Serif({
+const display = localFont({
+  src: "./fonts/instrument-serif-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
   weight: "400",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const body = Figtree({
+const body = localFont({
+  src: "./fonts/figtree-latin.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "300 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
