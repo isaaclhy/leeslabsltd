@@ -65,43 +65,129 @@ function legalTile(index: number, cols: number, rows: number) {
   return slot >= 0 ? LEGAL_TILES[slot] : null;
 }
 
+function hashSeed(cols: number, rows: number, count: number) {
+  let hash = 2166136261;
+  const input = `${cols}x${rows}:${count}`;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function mulberry32(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state += 0x6d2b79f5;
+    let next = Math.imul(state ^ (state >>> 15), 1 | state);
+    next ^= next + Math.imul(next ^ (next >>> 7), 61 | next);
+    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(items: T[], rand: () => number) {
+  for (let i = items.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function cellGap(a: number, b: number, cols: number) {
+  return Math.max(
+    Math.abs((a % cols) - (b % cols)),
+    Math.abs(Math.floor(a / cols) - Math.floor(b / cols)),
+  );
+}
+
+function nearestGap(cell: number, picked: number[], cols: number) {
+  if (picked.length === 0) return cols + 1;
+  return Math.min(...picked.map((other) => cellGap(cell, other, cols)));
+}
+
 function appSlots(cols: number, rows: number, count: number) {
-  const spots: Array<[number, number]> = [
-    [0.28, 0.4],
-    [0.68, 0.36],
-    [0.5, 0.52],
-    [0.32, 0.64],
-    [0.7, 0.62],
-  ];
+  const rand = mulberry32(hashSeed(cols, rows, count));
+  const freeByRow: number[][] = Array.from({ length: rows }, () => []);
+  const free: number[] = [];
 
-  const used = new Set<number>();
-  const total = cols * rows;
-
-  for (let index = 0; index < total; index += 1) {
-    if (isPortraitCell(index, cols) || legalTile(index, cols, rows)) {
-      used.add(index);
-    }
+  for (let index = 0; index < cols * rows; index += 1) {
+    if (isPortraitCell(index, cols) || legalTile(index, cols, rows)) continue;
+    freeByRow[Math.floor(index / cols)].push(index);
+    free.push(index);
   }
 
-  const indices: number[] = [];
+  const rowOrder = shuffle(
+    freeByRow.flatMap((cells, row) => (cells.length > 0 ? [row] : [])),
+    rand,
+  );
+  const chosenRows: number[] = [];
 
-  for (let i = 0; i < count; i += 1) {
-    const [fx, fy] = spots[i] ?? [0.5, 0.5];
-    const col = Math.min(cols - 1, Math.max(0, Math.round(fx * (cols - 1))));
-    const row = Math.min(rows - 1, Math.max(0, Math.round(fy * (rows - 1))));
-    let index = row * cols + col;
-
-    let attempts = 0;
-    while (used.has(index) && attempts < total) {
-      index = (index + 1) % total;
-      attempts += 1;
+  for (const gap of [2, 1, 0]) {
+    for (const row of rowOrder) {
+      if (chosenRows.length >= count) break;
+      if (chosenRows.includes(row)) continue;
+      if (chosenRows.every((chosen) => Math.abs(chosen - row) > gap)) {
+        chosenRows.push(row);
+      }
     }
-
-    used.add(index);
-    indices.push(index);
+    if (chosenRows.length >= count) break;
   }
 
-  return indices;
+  const usedCols = new Set<number>();
+  const picked: number[] = [];
+
+  for (const row of chosenRows) {
+    const options = shuffle(freeByRow[row].slice(), rand);
+    let best: number | null = null;
+    let bestScore = Number.NEGATIVE_INFINITY;
+
+    for (const cell of options) {
+      const col = cell % cols;
+      const spacing = nearestGap(cell, picked, cols);
+      if (spacing < 2 && picked.length > 0) continue;
+
+      const colPenalty = usedCols.has(col) ? 4 : 0;
+      const nearCol = [...usedCols].some((used) => Math.abs(used - col) <= 1)
+        ? 1.5
+        : 0;
+      const score = spacing * 3 - colPenalty - nearCol + rand() * 0.8;
+      if (score > bestScore) {
+        bestScore = score;
+        best = cell;
+      }
+    }
+
+    if (best == null) {
+      best =
+        options.find((cell) => nearestGap(cell, picked, cols) >= 1) ??
+        options[0] ??
+        null;
+    }
+
+    if (best == null) continue;
+    picked.push(best);
+    usedCols.add(best % cols);
+  }
+
+  const remaining = shuffle(
+    free.filter((cell) => !picked.includes(cell)),
+    rand,
+  );
+
+  while (picked.length < count && remaining.length > 0) {
+    let bestIndex = 0;
+    let bestGap = -1;
+    for (let i = 0; i < remaining.length; i += 1) {
+      const gap = nearestGap(remaining[i], picked, cols);
+      if (gap > bestGap) {
+        bestGap = gap;
+        bestIndex = i;
+      }
+    }
+    picked.push(remaining.splice(bestIndex, 1)[0]);
+  }
+
+  return picked;
 }
 
 export function TileHome({ apps }: { apps: AppEntry[] }) {
