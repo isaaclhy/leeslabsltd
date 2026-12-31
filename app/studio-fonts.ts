@@ -1,0 +1,168 @@
+import localFont from "next/font/local";
+
+export const openSans = localFont({
+  src: "./fonts/open-sans/open-sans-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-open-sans",
+  adjustFontFallback: "Arial",
+  declarations: [{ prop: "font-stretch", value: "100%" }],
+});
+
+export const nunito = localFont({
+  src: "./fonts/nunito/nunito-latin.woff2",
+  weight: "600 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-nunito",
+  adjustFontFallback: "Arial",
+});
+
+export const libreBaskerville = localFont({
+  src: [
+    {
+      path: "./fonts/libre-baskerville/libre-baskerville-latin.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/libre-baskerville/libre-baskerville-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  display: "swap",
+  variable: "--font-libre-baskerville",
+  adjustFontFallback: "Times New Roman",
+});
+
+export const playfairDisplay = localFont({
+  src: "./fonts/playfair-display/playfair-display-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-playfair-display",
+  adjustFontFallback: "Times New Roman",
+});
+
+export const geistSans = localFont({
+  src: "./fonts/geist/geist-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-geist-sans",
+  adjustFontFallback: "Arial",
+});
+
+export const geistMono = localFont({
+  src: "./fonts/geist-mono/geist-mono-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-geist-mono",
+  adjustFontFallback: "Arial",
+});
+
+export const inter = localFont({
+  src: "./fonts/inter/inter-latin.woff2",
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter",
+  adjustFontFallback: "Arial",
+});
+
+export const roboto = localFont({
+  src: [
+    {
+      path: "./fonts/roboto/roboto-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/roboto/roboto-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/roboto/roboto-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-roboto",
+  adjustFontFallback: "Arial",
+});
+
+export const plusJakarta = localFont({
+  src: "./fonts/plus-jakarta-sans/plus-jakarta-sans-latin-800.woff2",
+  weight: "800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-plus-jakarta",
+  adjustFontFallback: "Arial",
+});
+
+export const ubuntu = localFont({
+  src: "../public/fonts/ubuntu/Ubuntu-Regular.ttf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-ubuntu",
+  adjustFontFallback: "Arial",
+});
+
+export const ubuntuBold = localFont({
+  src: "../public/fonts/ubuntu/Ubuntu-Bold.ttf",
+  weight: "700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-ubuntu-bold",
+  adjustFontFallback: "Arial",
+});
+
+export const lilitaOne = localFont({
+  src: "../public/fonts/lilita-one/LilitaOne-Regular.ttf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-lilita-one",
+  adjustFontFallback: "Arial",
+});
+
+export const leagueGothic = localFont({
+  src: "../public/fonts/league-gothic/LeagueGothic-variable.ttf",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-league-gothic",
+  adjustFontFallback: "Arial",
+});
+
+export const interExtraBold = localFont({
+  src: "./fonts/inter/inter-latin-800.woff2",
+  weight: "800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter-extrabold",
+  adjustFontFallback: "Arial",
+});
+
+export const studioFontClassName = [
+  geistSans.variable,
+  geistMono.variable,
+  inter.variable,
+  interExtraBold.variable,
+  roboto.variable,
+  plusJakarta.variable,
+  openSans.variable,
+  nunito.variable,
+  libreBaskerville.variable,
+  playfairDisplay.variable,
+  ubuntu.variable,
+  ubuntuBold.variable,
+  lilitaOne.variable,
+  leagueGothic.variable,
+].join(" ");
