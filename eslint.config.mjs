@@ -27,7 +27,7 @@ const eslintConfig = defineConfig([
     "app/lib/spill-quiz/**",
     "app/lib/video-library/**",
     "app/lib/video-template-fresh-baked-donut/**",
-    "app/library/video-library-client.tsx",
+    "app/studio/library/video-library-client.tsx",
     "app/api/auth/**",
     "app/api/video-library/**",
     "lib/mongodb.ts",

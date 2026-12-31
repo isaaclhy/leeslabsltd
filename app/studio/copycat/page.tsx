@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { CopycatPanel } from "@/app/components/CopycatPanel";
 import { getImageTemplatesForApp } from "@/app/lib/apps";
 
@@ -49,21 +48,13 @@ export default function CopycatPage() {
   return (
     <main className="mx-auto min-h-dvh w-full max-w-6xl overflow-x-hidden p-3 sm:p-4 md:p-6">
       <div className="mb-4 flex flex-col gap-4 sm:mb-6">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-              Copycat
-            </h1>
-            <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
-              Pull posts from a competitor and recreate them.
-            </p>
-          </div>
-          <Link
-            href="/library"
-            className="shrink-0 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700"
-          >
-            Library
-          </Link>
+        <div className="min-w-0">
+          <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+            Copycat
+          </h1>
+          <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">
+            Pull posts from a competitor and recreate them.
+          </p>
         </div>
         <div className="flex w-full min-w-0 flex-col items-start gap-3">
           <div className="w-full max-w-md text-left">

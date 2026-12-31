@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { VideoLibraryClient } from '@/app/library/video-library-client';
+import { VideoLibraryClient } from '@/app/studio/library/video-library-client';
 
 export const metadata: Metadata = {
   title: 'Video library',

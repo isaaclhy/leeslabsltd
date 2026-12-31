@@ -9,11 +9,19 @@ function PasswordForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const requestedRedirect = searchParams.get('redirect') || '/copycat';
+  const requestedRedirect = searchParams.get('redirect') || '/studio/copycat';
   const redirectTo =
-    requestedRedirect === '/copycat' || requestedRedirect === '/library'
-      ? requestedRedirect
-      : '/copycat';
+    requestedRedirect === '/studio/copycat' ||
+    requestedRedirect === '/studio/library' ||
+    requestedRedirect === '/studio'
+      ? requestedRedirect === '/studio'
+        ? '/studio/copycat'
+        : requestedRedirect
+      : requestedRedirect === '/copycat'
+        ? '/studio/copycat'
+        : requestedRedirect === '/library'
+          ? '/studio/library'
+          : '/studio/copycat';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

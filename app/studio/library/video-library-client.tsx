@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 
 type LibraryVideo = {
   id: string;
@@ -36,7 +35,7 @@ export function VideoLibraryClient() {
       const res = await fetch('/api/video-library', { cache: 'no-store' });
       const data = (await res.json()) as { videos?: LibraryVideo[]; error?: string };
       if (res.status === 401) {
-        window.location.href = '/password?redirect=/library';
+        window.location.href = '/password?redirect=/studio/library';
         return;
       }
       if (!res.ok) throw new Error(data.error || 'Could not load videos');
@@ -58,7 +57,7 @@ export function VideoLibraryClient() {
     try {
       const res = await fetch(`/api/video-library/${video.id}?download=1`);
       if (res.status === 401) {
-        window.location.href = '/password?redirect=/library';
+        window.location.href = '/password?redirect=/studio/library';
         return;
       }
       if (!res.ok) {
@@ -101,7 +100,7 @@ export function VideoLibraryClient() {
       const res = await fetch(`/api/video-library/${id}`, { method: 'DELETE' });
       const data = (await res.json().catch(() => null)) as { error?: string } | null;
       if (res.status === 401) {
-        window.location.href = '/password?redirect=/library';
+        window.location.href = '/password?redirect=/studio/library';
         return;
       }
       if (!res.ok) throw new Error(data?.error || 'Delete failed');
@@ -117,20 +116,12 @@ export function VideoLibraryClient() {
   return (
     <main className="min-h-dvh bg-zinc-50 text-zinc-900 dark:bg-black dark:text-zinc-50">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-4 py-4 pb-16">
-        <header className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Spill It</p>
-            <h1 className="text-2xl font-semibold">Video library</h1>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
-              Unused daily videos stay here. Download one, post it, then delete it.
-            </p>
-          </div>
-          <Link
-            href="/copycat"
-            className="shrink-0 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700"
-          >
-            Copycat
-          </Link>
+        <header>
+          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Spill It</p>
+          <h1 className="text-2xl font-semibold">Video library</h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">
+            Unused daily videos stay here. Download one, post it, then delete it.
+          </p>
         </header>
         <button
           type="button"
